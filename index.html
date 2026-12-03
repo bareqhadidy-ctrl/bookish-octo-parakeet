@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b4d">
+<title>بوابة نتائج الطلبة | الخامس</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#102b4d;--blue:#2864d8;--teal:#10a58c;--ink:#1b2a40;--muted:#75849a;--line:#e7edf4;--bg:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--ink)}
+.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1080px)/2))}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--navy);font-size:16px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#2864d8,#0d9488);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 6px 15px #2864d833}
+.live{font-size:11px;color:#087b69;background:#e9f8f3;border:1px solid #d3f0e7;border-radius:30px;padding:7px 13px;font-weight:800}
+.hero{background:linear-gradient(115deg,#102746,#1c4d83 65%,#117c7a);color:white;padding:48px 20px 104px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:370px;height:370px;left:-100px;top:-240px}.hero:after{width:270px;height:270px;left:12%;top:80px}
+.hero-inner{max-width:930px;margin:auto;position:relative;z-index:1}.tag{display:inline-flex;align-items:center;gap:7px;background:#ffffff16;border:1px solid #ffffff30;border-radius:30px;padding:7px 13px;color:#d8e9ff;font-size:11px;font-weight:700}
+h1{font-size:clamp(27px,5vw,41px);font-weight:900;margin:17px 0 8px;line-height:1.4}.hero p{margin:0;color:#d4e2f3;font-size:14px}
+.wrap{max-width:930px;margin:-60px auto 40px;padding:0 18px;position:relative;z-index:2}
+.searchbox{background:#fff;border:1px solid #e8edf5;border-radius:22px;padding:25px;box-shadow:0 18px 55px #102b4d17}
+.heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}.heading-icon{width:43px;height:43px;border-radius:14px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-size:22px}.heading h2{margin:0;font-size:18px;font-weight:900}.heading p{margin:2px 0 0;color:var(--muted);font-size:11px}
+label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}.searchrow{display:flex;gap:10px}
+input,select{font-family:inherit}.searchrow input{flex:1;min-width:0;height:54px;border:1px solid #dce5f0;border-radius:13px;padding:0 16px;font-size:14px;font-weight:600;outline:none;background:#fbfcff}
+.searchrow input:focus,select:focus{border-color:#78a0f0;box-shadow:0 0 0 4px #2864d818}
+.btn{border:0;border-radius:13px;padding:0 24px;background:linear-gradient(135deg,#2864d8,#1d4eaa);color:#fff;font:800 13px 'Cairo',sans-serif;cursor:pointer;box-shadow:0 7px 17px #2864d833;transition:.2s}.btn:hover{transform:translateY(-2px)}
+.hint{font-size:11px;color:#8a97a9;margin:9px 2px 0}
+.notice{display:none;margin-top:15px;border-radius:11px;padding:11px 14px;font-size:12px;font-weight:700}.notice.show{display:block}.info{background:#eef4ff;color:#315ca6}.good{background:#eaf8f2;color:#08785f}.bad{background:#fff0ef;color:#b42318}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}.stat small{display:block;color:var(--muted);font-size:10px;font-weight:700}.stat strong{font-size:20px;color:#1e477f}
+.result{display:none;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 12px 35px #102b4d0b}
+.resulthead{padding:21px 24px;background:linear-gradient(100deg,#f7faff,#eff9f7);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.identity{display:flex;align-items:center;gap:13px}.avatar{width:50px;height:50px;border-radius:16px;background:#e3edff;color:#2864d8;display:grid;place-items:center;font-size:23px}.studentname{font-size:18px;font-weight:900;margin:0 0 5px}.chip{display:inline-block;background:#e5f6f1;color:#087b67;border-radius:30px;padding:4px 11px;font-size:10px;font-weight:800}
+.print{border:1px solid #dce5ef;background:white;color:#435873;padding:9px 14px;border-radius:10px;font:700 11px 'Cairo';cursor:pointer}
+.resultbody{padding:21px 24px}.gradebox{border:1px solid #e4ebf4;background:#fbfcff;border-radius:15px;padding:19px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gradebox small{color:var(--muted);font-size:12px;font-weight:700}.grade{font-size:32px;line-height:1.3;color:#1e4f9e;font-weight:900}.grade-caption{font-size:11px;color:#8794a6}
+.matches{display:none;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px}.matches h3{font-size:14px;margin:0 0 12px}.matchbtn{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:right;background:#f7f9fd;border:1px solid #e8edf5;border-radius:11px;padding:12px 14px;margin-top:8px;color:var(--ink);font:700 12px 'Cairo';cursor:pointer}.matchbtn:hover{border-color:#9ab6ee;background:#f0f5ff}.matchbtn span:last-child{color:#2363c8;white-space:nowrap}
+footer{text-align:center;color:#9aa6b7;font-size:10px;padding:0 10px 25px}
+@media(max-width:600px){.top{height:62px}.live{display:none}.hero{padding:38px 18px 94px}.searchbox{padding:18px}.searchrow{flex-direction:column}.btn{height:50px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:17px}.resulthead,.resultbody{padding:17px}.studentname{font-size:15px}.gradebox{padding:15px}}
+@media print{body{background:white}.top,.hero,.searchbox,.stats,footer,.print,.matches{display:none!important}.wrap{margin:0;padding:0}.result{display:block!important;border:0;box-shadow:none}.resulthead{background:white}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="brandmark">✦</div><span>بوابة نتائج الطلبة</span></div>
+ <span class="live">● بيانات محدثة</span>
+</header>
+<section class="hero"><div class="hero-inner">
+ <span class="tag">✦　الخدمات الطلابية الإلكترونية</span>
+ <h1>بوابة الاستعلام عن النتائج</h1>
+ <p>اكتب الاسم الرباعي للطالب لمعرفة درجته وشعبته الدراسية.</p>
+</div></section>
+<main class="wrap">
+ <section class="searchbox">
+  <div class="heading"><div class="heading-icon">⌕</div><div><h2>ابحث عن نتيجة الطالب</h2><p>الاستعلام متاح باستخدام الاسم الرباعي أو جزء منه</p></div></div>
+  <label for="q">الاسم الرباعي للطالب</label>
+  <div class="searchrow"><input id="q" type="text" placeholder="اكتب اسم الطالب هنا..." autocomplete="off"><button class="btn" id="search">استعلام عن النتيجة　←</button></div>
+  <p class="hint">في حال تشابه الأسماء، ستظهر لك قائمة لاختيار الطالب والشعبة الصحيحة.</p>
+  <div id="msg" class="notice info show">ابدأ بكتابة اسم الطالب ثم اضغط «استعلام عن النتيجة».</div>
+ </section>
+ <section class="stats">
+  <div class="stat"><small>إجمالي سجلات الطلبة</small><strong id="count">150</strong></div>
+  <div class="stat"><small>الشعب المشمولة</small><strong>3</strong></div>
+  <div class="stat"><small>عدد قوائم الدرجات</small><strong>3</strong></div>
+ </section>
+ <section class="result" id="result">
+  <div class="resulthead"><div class="identity"><div class="avatar">♙</div><div><p class="studentname" id="studentName"></p><span class="chip" id="studentSection"></span></div></div><button class="print" onclick="window.print()">طباعة النتيجة　⎙</button></div>
+  <div class="resultbody"><div class="gradebox"><div><small>الدرجة المسجلة للطالب</small><div class="grade-caption">حسب ملف الدرجات المرفوع</div></div><div class="grade" id="studentGrade"></div></div></div>
+ </section>
+ <section class="matches" id="matches"><h3>وجدنا أكثر من طالب بهذا الاسم — اختر السجل الصحيح:</h3><div id="matchList"></div></section>
+</main>
+<footer>بوابة نتائج الطلبة · نظام الاستعلام الإلكتروني</footer>
+<script>
+const students = [{"name":"علي حسين علي ابراهيم","section":"الخامس د","grade":95},{"name":"علي عدنان خلف محمد","section":"الخامس د","grade":95},{"name":"علي عمر مجيد شيت","section":"الخامس د","grade":74},{"name":"علي فتحي احمد سلطان","section":"الخامس د","grade":92},{"name":"علي فتحي جبار خضير","section":"الخامس د","grade":85},{"name":"علي نشوان علي محمد","section":"الخامس د","grade":93},{"name":"عمر جاسم محمد مروح","section":"الخامس د","grade":95},{"name":"عمر حامد هلال عبيد","section":"الخامس د","grade":70},{"name":"عمر صالح محمود عمر","section":"الخامس د","grade":95},{"name":"عمر محمد ياسين ابراهيم","section":"الخامس د","grade":29},{"name":"عيسى حامد عايد سليم","section":"الخامس د","grade":58},{"name":"عيسى عماد محمد سليمان","section":"الخامس د","grade":89},{"name":"غزوان سامي حسن منور","section":"الخامس د","grade":91},{"name":"فارس جمال يونس حمادي","section":"الخامس د","grade":55},{"name":"فارس سليمان محمد علي","section":"الخامس د","grade":64},{"name":"فتحي عدي فتحي اجباره","section":"الخامس د","grade":79},{"name":"فراس احمد خلف عواد","section":"الخامس د","grade":93},{"name":"فلاح الدين احمد عبد محمد","section":"الخامس د","grade":91},{"name":"قصي محمود احمد محمد","section":"الخامس د","grade":84},{"name":"كرم صدام ياسين احمد","section":"الخامس د","grade":54},{"name":"ليث مصعب علي صالح","section":"الخامس د","grade":81},{"name":"ماهر مازن محمد عبد","section":"الخامس د","grade":86},{"name":"محمد احمد حبيب حسين","section":"الخامس د","grade":66},{"name":"محمد احمد خلف عزيز","section":"الخامس د","grade":87},{"name":"محمد ادهام اسعد طه","section":"الخامس د","grade":76},{"name":"محمد حماد عايد سليم","section":"الخامس د","grade":79},{"name":"محمد حمود محمد علي","section":"الخامس د","grade":92},{"name":"محمد خضر نوري ابراهيم","section":"الخامس د","grade":94},{"name":"محمد زياد ذيب ذنون","section":"الخامس د","grade":89},{"name":"محمد صبحي محمد خلف","section":"الخامس د","grade":82},{"name":"محمد عدنان خلف حسين","section":"الخامس د","grade":58},{"name":"محمد عدي عبد الله يونس","section":"الخامس د","grade":68},{"name":"محمد علي محمد حميد","section":"الخامس د","grade":85},{"name":"محمد علي محمد شيت علي","section":"الخامس د","grade":67},{"name":"محمد عمر عبد العزيز محمد","section":"الخامس د","grade":61},{"name":"محمد فاضل محمد فاضل","section":"الخامس د","grade":72},{"name":"محمد فراس خليل محمد","section":"الخامس د","grade":54},{"name":"محمد محمود عبد الله حسين","section":"الخامس د","grade":85},{"name":"محمد منصور حمد محمود","section":"الخامس د","grade":88},{"name":"محمد نزار محمد عبد","section":"الخامس د","grade":80},{"name":"محمود حاتم محمود نجم","section":"الخامس د","grade":76},{"name":"محمود عبد الله ساير جديع","section":"الخامس د","grade":87},{"name":"محمود محمد عواد عبد الله","section":"الخامس د","grade":89},{"name":"مد الله محمود حسن محمد","section":"الخامس د","grade":40},{"name":"مروان جمعة حميد ضويحي","section":"الخامس د","grade":81},{"name":"مروان علاء محمد حسين","section":"الخامس د","grade":61},{"name":"مصطفى خليل احمد محمود","section":"الخامس د","grade":62},{"name":"مصطفى عبد جاسم محمد","section":"الخامس د","grade":73},{"name":"مصطفى عماد محمد احمد","section":"الخامس د","grade":74},{"name":"مصطفى فهد طلال احمد","section":"الخامس د","grade":77},{"name":"مصطفى ماجد سعيد هلال","section":"الخامس هـ","grade":66},{"name":"مصطفى محسن احمد","section":"الخامس هـ","grade":41},{"name":"مصطفى محمد محمود خضير","section":"الخامس هـ","grade":81},{"name":"مصطفى محمود علي","section":"الخامس هـ","grade":76},{"name":"مصطفى ياسر خضر احمد","section":"الخامس هـ","grade":69},{"name":"معاذ عبد الكريم يعقوب محمود","section":"الخامس هـ","grade":77},{"name":"معتز اشرف خالد صالح","section":"الخامس هـ","grade":82},{"name":"معتصم محمد حمدي محمود","section":"الخامس هـ","grade":69},{"name":"مهند احمد عبد الله محمد","section":"الخامس هـ","grade":79},{"name":"مهند تحسين احمد محمود","section":"الخامس هـ","grade":78},{"name":"مهند نور الدين عبد الله احمد","section":"الخامس هـ","grade":63},{"name":"مؤيد احمد محمود محمد","section":"الخامس هـ","grade":60},{"name":"مؤيد فرحان نايف عاتي","section":"الخامس هـ","grade":82},{"name":"ميسر سعد محمود صالح","section":"الخامس هـ","grade":78},{"name":"نزهان غزوان سليمان مطلك","section":"الخامس هـ","grade":67},{"name":"نشأت علي محمود الويزان","section":"الخامس هـ","grade":72},{"name":"نصيف محمد جاسم محمد","section":"الخامس هـ","grade":95},{"name":"نواف مناف مطر عبد الله","section":"الخامس هـ","grade":90},{"name":"نوزت احمد عبوش جاسم","section":"الخامس هـ","grade":73},{"name":"هاني احمد علي حسين","section":"الخامس هـ","grade":75},{"name":"هشام علي حسين عثمان","section":"الخامس هـ","grade":72},{"name":"هلال فتحي حسن دسوقي","section":"الخامس هـ","grade":64},{"name":"همام ميسر محمد داود","section":"الخامس هـ","grade":79},{"name":"هيثم احمد إبراهيم خضر عطيه","section":"الخامس هـ","grade":66},{"name":"هيثم احمد ابراهيم خضير علوش","section":"الخامس هـ","grade":95},{"name":"وافر منهل عبد الكريم حسن","section":"الخامس هـ","grade":76},{"name":"وسام كرم عجيمي بدر","section":"الخامس هـ","grade":79},{"name":"وليد عواد فاضل محمد","section":"الخامس هـ","grade":64},{"name":"ياسر احمد سعيد خضر","section":"الخامس هـ","grade":68},{"name":"ياسر صبحي محمد مصطفى","section":"الخامس هـ","grade":75},{"name":"ياسر يونس مهيدي","section":"الخامس هـ","grade":69},{"name":"يحيى احمد عبد الله عزيز","section":"الخامس هـ","grade":67},{"name":"يوسف ابنيان بدوي صالح","section":"الخامس هـ","grade":88},{"name":"يوسف احمد حميد خليف","section":"الخامس هـ","grade":55},{"name":"يوسف احمد عبد هبلاوي","section":"الخامس هـ","grade":74},{"name":"يوسف احمد محمود محمد","section":"الخامس هـ","grade":47},{"name":"يوسف حازم الياس خضر","section":"الخامس هـ","grade":68},{"name":"يوسف سليمان ابراهيم رضوان","section":"الخامس هـ","grade":90},{"name":"يوسف شهاب احمد سلطان","section":"الخامس هـ","grade":69},{"name":"يوسف صالح ابراهيم شاهر","section":"الخامس هـ","grade":75},{"name":"يوسف صبحي جردو احمد","section":"الخامس هـ","grade":91},{"name":"يوسف عباس فاضل مصطفى","section":"الخامس هـ","grade":62},{"name":"يوسف عدي محمد عباس","section":"الخامس هـ","grade":91},{"name":"يوسف عمر علي يوسف","section":"الخامس هـ","grade":84},{"name":"يوسف فرحان جاسم سليمان","section":"الخامس هـ","grade":79},{"name":"يوسف محمد عبد الكريم محمد","section":"الخامس هـ","grade":62},{"name":"يونس وعد فاضل محمد","section":"الخامس هـ","grade":60},{"name":"مصطفى عبد جاسم محمد","section":"الخامس هـ","grade":73},{"name":"مصطفى عماد محمد احمد","section":"الخامس هـ","grade":74},{"name":"مصطفى فهد طلال احمد","section":"الخامس هـ","grade":75},{"name":"ابو بكر محمود حسين علي","section":"الخامس الأدبي","grade":85},{"name":"احمد رائد محمد خلف","section":"الخامس الأدبي","grade":66},{"name":"احمد محمد سهيل نجم","section":"الخامس الأدبي","grade":79},{"name":"انس شريف عبد بكر","section":"الخامس الأدبي","grade":72},{"name":"براء صالح فتحي حسن","section":"الخامس الأدبي","grade":58},{"name":"تيسير ميسر ابراهيم محمد","section":"الخامس الأدبي","grade":61},{"name":"حاتم سالم جلعود ادهم","section":"الخامس الأدبي","grade":74},{"name":"حسام خلدون اسماعيل علاوي","section":"الخامس الأدبي","grade":86},{"name":"حسام عمر احمد محمد","section":"الخامس الأدبي","grade":65},{"name":"حسن فلاح حسن سليمان","section":"الخامس الأدبي","grade":75},{"name":"حيدر ذياب احمد حسين","section":"الخامس الأدبي","grade":65},{"name":"رائد سالم جندي ياسين","section":"الخامس الأدبي","grade":81},{"name":"رضوان جاسم محمد صالح","section":"الخامس الأدبي","grade":62},{"name":"ركان احمد شهاب احمد","section":"الخامس الأدبي","grade":95},{"name":"سعدون فهد جاسم محمد","section":"الخامس الأدبي","grade":88},{"name":"صالح علي صالح علي","section":"الخامس الأدبي","grade":81},{"name":"عادل عدي عبد رمضان","section":"الخامس الأدبي","grade":92},{"name":"عبد الرحمن حسين صالح","section":"الخامس الأدبي","grade":53},{"name":"عبد الله احمد خضير محمود","section":"الخامس الأدبي","grade":60},{"name":"عبد الله بشار حسن ابراهيم","section":"الخامس الأدبي","grade":64},{"name":"عبد الله حمود هلال عبيد","section":"الخامس الأدبي","grade":79},{"name":"عبد الله مسعود زيدان خليفة","section":"الخامس الأدبي","grade":90},{"name":"عطية حسين عطية حسين","section":"الخامس الأدبي","grade":88},{"name":"علي احمد ذياب مرعي","section":"الخامس الأدبي","grade":76},{"name":"عمار تركي عبد خلف","section":"الخامس الأدبي","grade":71},{"name":"عمر احمد محمد صالح","section":"الخامس الأدبي","grade":83},{"name":"عمر زياد خلف عبد الله","section":"الخامس الأدبي","grade":66},{"name":"عمر غسان خليل عبد الرزاق","section":"الخامس الأدبي","grade":56},{"name":"عمر ميسر محمد ابراهيم","section":"الخامس الأدبي","grade":80},{"name":"عمران علي كاظم قاسم","section":"الخامس الأدبي","grade":80},{"name":"فهد ياسر عبيد عواد","section":"الخامس الأدبي","grade":89},{"name":"قيس محمد طه فتاح","section":"الخامس الأدبي","grade":74},{"name":"مؤمن محمد ايوب عبد الله","section":"الخامس الأدبي","grade":65},{"name":"مازن حمود علي يوسف","section":"الخامس الأدبي","grade":74},{"name":"مازن فرحان جاسم خليل","section":"الخامس الأدبي","grade":80},{"name":"محمد خضر الياس فهد","section":"الخامس الأدبي","grade":93},{"name":"محمد شاكر خلف عمر","section":"الخامس الأدبي","grade":65},{"name":"محمد عوف عبد الرحمن خضر","section":"الخامس الأدبي","grade":72},{"name":"محمد محمود عبود ياسين","section":"الخامس الأدبي","grade":59},{"name":"معاذ احمد سليمان خضر","section":"الخامس الأدبي","grade":82},{"name":"معتصم جاسم محمد ابراهيم","section":"الخامس الأدبي","grade":51},{"name":"منير حسام منير فتحي","section":"الخامس الأدبي","grade":93},{"name":"مهيب خضر ابراهيم احمد","section":"الخامس الأدبي","grade":67},{"name":"هشام عبد الموجود محمد خضر","section":"الخامس الأدبي","grade":62},{"name":"همام مقداد عبيد حمد","section":"الخامس الأدبي","grade":85},{"name":"وسام فارس عيسى حمود","section":"الخامس الأدبي","grade":84},{"name":"وليد خالد صالح عزاوي","section":"الخامس الأدبي","grade":72},{"name":"ياسر احمد محمد خلف","section":"الخامس الأدبي","grade":79},{"name":"يوسف وليد عبد القادر رشيد","section":"الخامس الأدبي","grade":67},{"name":"يونس حمد احمد محمود","section":"الخامس الأدبي","grade":82}];
+const $=id=>document.getElementById(id);
+const normalize=s=>String(s??'').trim().replace(/\s+/g,' ').toLowerCase();
+function message(text,type='info'){$('msg').textContent=text;$('msg').className='notice show '+type}
+function showStudent(s){
+ $('matches').style.display='none';$('result').style.display='block';
+ $('studentName').textContent=s.name;
+ $('studentSection').textContent='الشعبة: '+s.section;
+ $('studentGrade').textContent=s.grade===''?'—':s.grade;
+ $('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function search(){
+ const q=normalize($('q').value);
+ $('result').style.display='none';$('matches').style.display='none';
+ if(!q){message('يرجى كتابة الاسم الرباعي للطالب أولاً.','bad');return}
+ const exact=students.filter(s=>normalize(s.name)===q);
+ const found=exact.length?exact:students.filter(s=>normalize(s.name).includes(q));
+ if(!found.length){message('لم يتم العثور على اسم مطابق. تأكد من كتابة الاسم كما هو في السجل.','bad');return}
+ if(found.length===1){showStudent(found[0]);message('تم العثور على بيانات الطالب بنجاح.','good');return}
+ $('matches').style.display='block';$('matchList').innerHTML='';
+ found.forEach(s=>{
+  const b=document.createElement('button');b.className='matchbtn';
+  const n=document.createElement('span');n.textContent=s.name;
+  const sec=document.createElement('span');sec.textContent=s.section+'　·　الدرجة: '+s.grade;
+  b.append(n,sec);b.addEventListener('click',()=>showStudent(s));$('matchList').append(b);
+ });
+ message('يوجد أكثر من سجل مطابق للاسم. اختر الطالب حسب شعبته.','good');
+}
+$('search').addEventListener('click',search);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('count').textContent=students.length;
+</script>
+</body>
+</html>
